@@ -1,29 +1,33 @@
-/** AryaCode occupants for the generic browser-brand slots. */
+/** AryaCode occupants for the generic browser-brand slots, plus upstream's blank-home whale layer. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import { PixelWhale } from './home-whale/PixelWhale.tsx'
 import { OfficialBrandMark, OfficialBrandName } from './Brand.tsx'
 
-/** Required service: the UI slot registry. */
-export const inject = ['slots']
+/** Required services: the UI slot registry, and `theme`, whose owner publishes the `useTheme` prop the whale reads. */
+export const inject = ['slots', 'theme']
 
 /**
- * Fill the brand mark slots with the AryaCode mark: the sidebar rail and the
- * conversation hero.
+ * Fill the brand slots with the AryaCode mark and wordmark, and keep upstream's
+ * whale as the blank-home feedback layer.
  *
- * The name slot is deliberately left to the shell's fallback, which renders the
- * product name from `brand.localBuild`. The upstream occupant draws DeepSeek's
- * wordmark artwork and there is no AryaCode wordmark to replace it with, so
- * claiming that slot would put someone else's brand on the product.
+ * The upstream name occupant draws DeepSeek's wordmark artwork, so AryaCode claims
+ * that slot with its own rather than leaving it to the shell's fallback.
  *
- * Upstream registers nothing outside the `official` profile, which is why a
- * non-official build fell back to the shell's whale. AryaCode is the product in
- * every build it produces, so these occupants are unconditional.
+ * Upstream registers the brand occupants only under the `official` build profile,
+ * which is why a non-official build lost its branding and kept only the whale.
+ * AryaCode is the product in every build it produces, so all four registrations
+ * are unconditional.
  *
  * @param ctx - Client root context.
  */
 export function apply(ctx: ClientContext): void {
+  ctx.slots.inject('conversation.hero.frame', () => ctx.slots.register({
+    name: 'conversation.hero.frame',
+    id: 'pixel-whale',
+  }, PixelWhale))
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.inject('sidebar.brand.name', () =>
       ctx.slots.inject('conversation.hero.brand.mark', function* () {

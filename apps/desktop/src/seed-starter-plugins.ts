@@ -215,6 +215,8 @@ export async function seedStarterPlugins(
   const present: string[] = []
   const upgraded: string[] = []
   const failed: { name: string; reason: string }[] = []
+  // Plugins whose tarball installed but whose semver range is not recorded yet.
+  const pending: StarterPlugin[] = []
   for (const plugin of STARTER_PLUGINS) {
     const existing = installedVersion(target.dir, plugin.name)
     if (existing !== undefined && !isOlder(existing, plugin.version)) {
@@ -237,9 +239,25 @@ export async function seedStarterPlugins(
         failed.push({ name: plugin.name, reason: `pnpm exited ${String(run.status)}` })
         continue
       }
-      await recordInstall(target.dir, plugin.name, plugin.range)
+      // Hold the range back until every tarball has installed (below). pnpm
+      // re-resolves the whole profile manifest on every `add`, so writing a
+      // range here makes the NEXT add ask npm for that version - and
+      // @aryacode/dsh-engineering is published from a GitHub release, not npm,
+      // whose newest version is older than the pin. That made the third
+      // install fail with ERR_PNPM_NO_MATCHING_VERSION.
+      pending.push(plugin)
       if (existing === undefined) installed.push(plugin.name)
       else upgraded.push(`${plugin.name}@${existing}`)
+    } catch (error) {
+      failed.push({ name: plugin.name, reason: error instanceof Error ? error.message : String(error) })
+    }
+  }
+  // Every `pnpm add` is done, so recording the updatable ranges now cannot be
+  // seen by another install in this run. The rules in the header still hold:
+  // bytes came from the verified tarball, the manifest ends with the range.
+  for (const plugin of pending) {
+    try {
+      await recordInstall(target.dir, plugin.name, plugin.range)
     } catch (error) {
       failed.push({ name: plugin.name, reason: error instanceof Error ? error.message : String(error) })
     }

@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/bundle/arya-app/README.md
+/:
+  en: 548a97a5d7af0dda
+  zh: d87562771ebc2cb8
+/aryacode-dsh-arya-app:
+  en: cf363a7aebbee947
+  zh: fb8c2284e6941ffc
+/aryacode-dsh-arya-app/summary:
+  en: b089f34b5204be02
+  zh: 077553024aa7e5ba
+/aryacode-dsh-arya-app/table-of-contents:
+  en: 2774a9bc43084889
+  zh: 59723ddb45eabd1a
+/aryacode-dsh-arya-app/use-this-package:
+  en: 974bfdcf689a650f
+  zh: ca3d2268b26099dd
+/aryacode-dsh-arya-app/understand-the-implementation:
+  en: 4c3ec839e457747b
+  zh: 76653b25778bb78c
+/aryacode-dsh-arya-app/understand-the-implementation/dev-note:
+  en: 0a1253c6f7b5e8b9
+  zh: 9f56528562c7c914

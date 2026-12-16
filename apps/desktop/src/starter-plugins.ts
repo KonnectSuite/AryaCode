@@ -6,6 +6,13 @@
  * question is answered. Adding a plugin to the shipped set is a one-line change
  * here.
  *
+ * Every entry is an UPSTREAM package. AryaCode ships no fork of any of them: the
+ * market is `dshmarket`, the sidebar is `dsh-better-sidebar`, and the engineering
+ * bundle is `@aryacode/dsh-engineering`, which is this product's own plugin rather
+ * than a fork of an upstream one. Rebranding the harness does not mean rebranding
+ * the plugin ecosystem, and a fork of a plugin would have to be maintained,
+ * reviewed and re-published by us forever.
+ *
  * Each entry names an exact, validated build and the tarball that carries it.
  * Shipping the tarball is deliberate: a third-party publisher could delete the
  * repository or unpublish the version at any time. With the bytes in our own
@@ -27,6 +34,14 @@
  *    treadmill this project exists to escape.
  * 2. Entries are npm package names, not paths, for the same reason.
  *
+ * The recorded ranges are deliberately wider than the caret a normal dependency
+ * would use. `^0.85.3` on a `0.x` package admits only `0.85.x`, so an installer
+ * that shipped `0.85.3` could never accept `0.111.0` even though the updater
+ * offered it: upstream's registry updater honours the recorded range, and a
+ * `0.x` caret is a minor-version prison. `>=<seeded> <1.0.0` admits every later
+ * release of the same major while still refusing an unreviewed `1.0` breaking
+ * jump. For the market, which publishes `1.x`, the ordinary caret is enough.
+ *
  * @module starter-plugins
  */
 
@@ -47,24 +62,28 @@ export interface StarterPlugin {
 /** Plugins shipped pre-installed in every AryaCode profile. */
 export const STARTER_PLUGINS: readonly StarterPlugin[] = [
   {
-    name: '@aryacode/dsh-arya-market',
-    range: '^1.73.10-arya.0.1',
-    version: '1.73.10-arya.0.1',
-    tarball: 'aryacode-dsh-arya-market-1.73.10-arya.0.1.tgz',
-    integrity: 'sha512-5GkcQZAXYW+mr/TIh/7KYoUloDFDbJXOXrkzv3E+9gFws+ZYL5K27JZi4IAHnAqTNfaChWpsDWihaKkAfrUxvw==',
+    // Upstream plugin market: github.com/dsh-market/dshmarket, MIT.
+    name: 'dshmarket',
+    range: '^1.88.3',
+    version: '1.88.3',
+    tarball: 'dshmarket-1.88.3.tgz',
+    integrity: 'sha512-hxlQz7RtcK3WkN5P+HNBCbsjdQxmYI6+jBQi+PXlADPaU3mzWHHZqPlcCcE0Q/A8Eu8HYiTAbD1Idne/epc7og==',
   },
   {
+    // This product's own engineering plugin: github.com/KonnectSuite/dsh-engineering.
+    // Published from the GitHub release, not npm, whose latest is older than the tag.
     name: '@aryacode/dsh-engineering',
-    range: '^0.85.3',
-    version: '0.85.3',
-    tarball: 'aryacode-dsh-engineering-0.85.3.tgz',
-    integrity: 'sha512-2a2W5KC6wEY84cUfQ83uEGkXuIVTew3trG+l3bJko0+HLVPVZzosefdUMpUB2YoucJvqtUqIJnjboBaYNwqAKw==',
+    range: '>=0.111.0 <1.0.0',
+    version: '0.111.0',
+    tarball: 'aryacode-dsh-engineering-0.111.0.tgz',
+    integrity: 'sha512-01tzlSowsNuVAnmPEnEVcJ9WMWwFin2KgNYSQRsKPtCkH6wQb2iYn4O6B3+z5mO5as7pY4gLc7+vYqRK/AcgOw==',
   },
   {
+    // Upstream sidebar: github.com/omdsh-dev/DSH-better-sidebar, npm `dsh-better-sidebar`.
     name: 'dsh-better-sidebar',
-    range: '^0.28.2',
-    version: '0.28.2',
-    tarball: 'dsh-better-sidebar-0.28.2.tgz',
-    integrity: 'sha512-JxtRoCoNA/02VexkInZ1K4+c/1Tvk+DVS01dRfjbGKxWfXGZ6NEyemsdERGOhQ3DsLxOWc4Mj0ol+5s+6V0Egg==',
+    range: '>=0.35.1 <1.0.0',
+    version: '0.35.1',
+    tarball: 'dsh-better-sidebar-0.35.1.tgz',
+    integrity: 'sha512-rpAIr0m0sAMsH4ZnxDM8qoHbOmzc4DbpjGxr6kk497eyZsVmhH8hsn4kSUT8L96fTJ45aeHHZ8peWeTDFSJPXw==',
   },
 ]
