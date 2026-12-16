@@ -25,6 +25,7 @@ kind: "package-group"
 | [`base`](base/README.zh.md) | 基于 base 的 profile 共享核心 | —（仅 patch） |
 | [`acp-app`](acp-app/README.zh.md) | 基于 base、仅用于自动化的 ACP stdio 应用 | 挂载 ACP bridge |
 | [`web-app`](web-app/README.zh.md) | 基于 base 的浏览器应用层 | 挂载多条 Web 配置行 |
+| [`arya-app`](arya-app/README.zh.md) | 基于 `web-app` 的 AryaCode 产品层：上游 Web 界面加上 AryaCode 插件市场 | 挂载 `dshmarket` |
 | [`headless`](headless/README.zh.md) | 基于 base 的一次性命令行任务应用 | `headless-runner` |
 | [`sdk-app`](sdk-app/README.zh.md) | 基于 base 的 SDK JSON-RPC stdio 应用 | 挂载 SDK 服务器 |
 | [`sdk-preset`](sdk-preset/README.zh.md) | 在 SDK 应用之上挂载 Web 应用的 agent preset | —（仅 patch） |
