@@ -36,7 +36,7 @@
  *
  * The recorded ranges are deliberately wider than the caret a normal dependency
  * would use. `^0.85.3` on a `0.x` package admits only `0.85.x`, so an installer
- * that shipped `0.85.3` could never accept `0.113.0` even though the updater
+ * that shipped `0.85.3` could never accept `0.113.1` even though the updater
  * offered it: upstream's registry updater honours the recorded range, and a
  * `0.x` caret is a minor-version prison. `>=<seeded> <1.0.0` admits every later
  * release of the same major while still refusing an unreviewed `1.0` breaking
@@ -73,10 +73,10 @@ export const STARTER_PLUGINS: readonly StarterPlugin[] = [
     // This product's own engineering plugin: github.com/KonnectSuite/dsh-engineering.
     // Published from the GitHub release, not npm, whose latest is older than the tag.
     name: '@aryacode/dsh-engineering',
-    range: '>=0.113.0 <1.0.0',
-    version: '0.113.0',
-    tarball: 'aryacode-dsh-engineering-0.113.0.tgz',
-    integrity: 'sha512-84RKbCYMQ03oKVBCngEfyV8PBz0Kcn/0SNMy07/06KAb/iHjiDOpue/UuUEaxn88Mg9A8W2LSrufqDgTzn4J+A==',
+    range: '>=0.113.1 <1.0.0',
+    version: '0.113.1',
+    tarball: 'aryacode-dsh-engineering-0.113.1.tgz',
+    integrity: 'sha512-Mhu5gQ1X+2EZ+J3OHLb+k/kOA3o4sHLO+1bKDuObxSC0Ayb67EuT8lf40wL9cgIyrvNlVIiv/cYVXItybLTSkQ==',
   },
   {
     // Upstream sidebar: github.com/omdsh-dev/DSH-better-sidebar, npm `dsh-better-sidebar`.
