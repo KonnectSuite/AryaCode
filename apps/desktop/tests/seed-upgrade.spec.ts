@@ -144,7 +144,7 @@ describe('the profile release-age policy', () => {
  * A pnpm stand-in that behaves like the real one where the seed once broke:
  * on every `add` it re-resolves the whole profile manifest against npm, where
  * the newest @aryacode/dsh-engineering is 0.109.0 — so a manifest already
- * carrying `>=0.112.1 <1.0.0` fails the next add with ERR_PNPM_NO_MATCHING_VERSION.
+ * carrying `>=0.113.0 <1.0.0` fails the next add with ERR_PNPM_NO_MATCHING_VERSION.
  * It records every call and installs the tarball it is handed.
  */
 function registryPnpm(dir: string): string {
