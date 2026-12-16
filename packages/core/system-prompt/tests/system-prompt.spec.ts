@@ -242,6 +242,8 @@ describe('SystemPrompt', () => {
 
     it('names the configured product in the identity line', async () => {
       const ctx = new Context()
+      await ctx.plugin(PersistedSessionDataService)
+      await ctx.plugin(SessionProjectionRegistry)
       await ctx.plugin(SystemPrompt, { identityName: 'AryaCode' })
 
       expect(renderPrompt(await ctx.systemPrompt.assemble())).toBe('You are an AI agent powered by AryaCode.')
@@ -249,6 +251,8 @@ describe('SystemPrompt', () => {
 
     it('falls back to the upstream name for a blank identity', async () => {
       const ctx = new Context()
+      await ctx.plugin(PersistedSessionDataService)
+      await ctx.plugin(SessionProjectionRegistry)
       await ctx.plugin(SystemPrompt, { identityName: '   ' })
 
       expect(renderPrompt(await ctx.systemPrompt.assemble())).toBe(IDENTITY)

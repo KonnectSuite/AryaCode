@@ -1360,6 +1360,7 @@ describe('request header ceiling', () => {
     server.register({
       kind: 'exact',
       path: '/alive',
+      auth: 'anonymous',
       handler: (_req, res) => {
         res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' })
         res.end('alive')
