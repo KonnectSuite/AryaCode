@@ -9,7 +9,7 @@ import { STARTER_PLUGINS, type StarterPlugin } from '../src/starter-plugins.ts'
 const SEED_DIR = join(import.meta.dirname, '..', 'seed')
 
 /** The market's package name: the entry an installer must carry forward. */
-const MARKET_NAME = '@aryacode/dsh-arya-market'
+const MARKET_NAME = 'dshmarket'
 
 /** The market entry itself, resolved once so a missing entry fails loudly. */
 function marketEntry(): StarterPlugin {

@@ -248,7 +248,7 @@
   },
   "devDependencies": {
     "@aryacode/dsh-arya-app": "workspace:*",
-    "@aryacode/dsh-arya-market": "^1.73.10-arya.0.1",
+    "dshmarket": "^1.88.3",
     "@deepseek-ai/dsh-hooks-claude-code": "workspace:*",
     "@deepseek-ai/dsh-hooks-codex": "workspace:*",
     "@deepseek-ai/dsh-schedule": "workspace:*",

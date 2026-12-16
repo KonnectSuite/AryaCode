@@ -15,7 +15,7 @@
                            }
             },
     "dependencies":  {
-                         "@aryacode/dsh-arya-market":  "1.70.1-arya.0.1",
+                         "dshmarket": "^1.88.3",
                          "@deepseek-ai/dsh-web-app":  "workspace:*"
                      },
     "main":  "lib/index.js",

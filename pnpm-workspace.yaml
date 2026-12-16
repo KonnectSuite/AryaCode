@@ -128,12 +128,7 @@ minimumReleaseAgeExclude:
   - electron@44.11.5
   # Stagehand 4.4.0 carries the reviewed zod 4.6.6 pin; install it without the release-age wait.
   - '@browserbasehq/stagehand@4.4.0'
-  # AryaCode's product bundle patches against this cordis prerelease set.
-  - '@deepseek-ai/cordis-plugin-group@1.0.6-alpha.2'
-  - '@deepseek-ai/cordis-plugin-include@1.0.11-alpha.2'
-  - '@deepseek-ai/cordis-plugin-loader@1.0.7-alpha.2'
-  - '@deepseek-ai/cordis-plugin-timer@1.1.8-alpha.2'
-  - '@deepseek-ai/cordis@4.0.6-alpha.2'
+  - dshmarket@1.88.3
 patchedDependencies:
   '@botiverse/oar@0.67.0': patches/@botiverse__oar@0.67.0.patch
   '@earendil-works/pi-ai@1.9.0': patches/@earendil-works__pi-ai@1.9.0.patch
