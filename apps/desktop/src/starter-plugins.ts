@@ -64,26 +64,26 @@ export const STARTER_PLUGINS: readonly StarterPlugin[] = [
   {
     // Upstream plugin market: github.com/dsh-market/dshmarket, MIT.
     name: 'dshmarket',
-    range: '^1.88.3',
-    version: '1.88.3',
-    tarball: 'dshmarket-1.88.3.tgz',
-    integrity: 'sha512-hxlQz7RtcK3WkN5P+HNBCbsjdQxmYI6+jBQi+PXlADPaU3mzWHHZqPlcCcE0Q/A8Eu8HYiTAbD1Idne/epc7og==',
+    range: '^1.89.3',
+    version: '1.89.3',
+    tarball: 'dshmarket-1.89.3.tgz',
+    integrity: 'sha512-Hn9decDrhXv57yDbaHkxjAlj1LcBUu7iIiWJMy9TKtqyTl3z6QGp+bxjaFP+qwfTn5zOY/fJtlXGCLiysZ/3eA==',
   },
   {
     // This product's own engineering plugin: github.com/KonnectSuite/dsh-engineering.
     // Published from the GitHub release, not npm, whose latest is older than the tag.
     name: '@aryacode/dsh-engineering',
-    range: '>=0.111.0 <1.0.0',
-    version: '0.111.0',
-    tarball: 'aryacode-dsh-engineering-0.111.0.tgz',
-    integrity: 'sha512-01tzlSowsNuVAnmPEnEVcJ9WMWwFin2KgNYSQRsKPtCkH6wQb2iYn4O6B3+z5mO5as7pY4gLc7+vYqRK/AcgOw==',
+    range: '>=0.114.0 <1.0.0',
+    version: '0.114.0',
+    tarball: 'aryacode-dsh-engineering-0.114.0.tgz',
+    integrity: 'sha512-yBfkyScbyKqvJs423M6AeRlXbwPuODFaaD6aLomq+2X35V0HpzeO2SYlKfChLjEVdr/a/+KESPlZMkggq6fIiQ==',
   },
   {
     // Upstream sidebar: github.com/omdsh-dev/DSH-better-sidebar, npm `dsh-better-sidebar`.
     name: 'dsh-better-sidebar',
-    range: '>=0.35.1 <1.0.0',
-    version: '0.35.1',
-    tarball: 'dsh-better-sidebar-0.35.1.tgz',
-    integrity: 'sha512-rpAIr0m0sAMsH4ZnxDM8qoHbOmzc4DbpjGxr6kk497eyZsVmhH8hsn4kSUT8L96fTJ45aeHHZ8peWeTDFSJPXw==',
+    range: '>=0.37.0 <1.0.0',
+    version: '0.37.0',
+    tarball: 'dsh-better-sidebar-0.37.0.tgz',
+    integrity: 'sha512-075mhJt7zeXyOoms9l2d2UDyhLfHEs9SQ1VceZkiX7rCHEFm/kNqoorRXJkxOqkelliyGpFHai5yt2tqN5fR3w==',
   },
 ]

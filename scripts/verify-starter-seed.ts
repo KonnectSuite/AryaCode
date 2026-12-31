@@ -14,7 +14,6 @@ import { seedStarterPlugins } from '../apps/desktop/src/seed-starter-plugins.ts'
 const root = mkdtempSync(join(tmpdir(), 'arya-seed-'))
 const dir = join(root, 'profiles', 'scratch')
 const webTemplate = PROFILE_TEMPLATES.web
-if (webTemplate === undefined) throw new Error('verify-starter-seed: the web profile template is missing')
 initProfile(dir, webTemplate.bundles)
 
 const seedDir = join(import.meta.dirname, '..', 'apps', 'desktop', 'seed')
@@ -32,6 +31,7 @@ const manifestAfter = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')
   dsh?: { profile?: { bundles?: string[] } }
 }
 const spec = manifestAfter.dependencies?.['dsh-better-sidebar']
+const expectedSidebarRange = STARTER_PLUGINS.find(p => p.name === 'dsh-better-sidebar')?.range
 const bundles = manifestAfter.dsh?.profile?.bundles ?? []
 
 const second = await seedStarterPlugins(target)
@@ -41,7 +41,7 @@ const checks = {
   'installed on first run': first.installed.includes('dsh-better-sidebar'),
   'no failures': first.failed.length === 0,
   'package on disk': existsSync(join(dir, 'node_modules', 'dsh-better-sidebar', 'package.json')),
-  'spec is a range, not file:': spec === '>=0.35.1 <1.0.0',
+  'spec is a range, not file:': spec === expectedSidebarRange,
   'bundle row appended': bundles.includes('dsh-better-sidebar'),
   'second run is a no-op': second.installed.length === 0 && second.present.length === STARTER_PLUGINS.length,
 }
