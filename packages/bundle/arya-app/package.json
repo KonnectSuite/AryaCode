@@ -15,7 +15,7 @@
                            }
             },
     "dependencies":  {
-                         "dshmarket": "^1.88.3",
+                         "dshmarket": "^1.89.3",
                          "@deepseek-ai/dsh-web-app":  "workspace:*"
                      },
     "main":  "lib/index.js",
